@@ -1,0 +1,6 @@
+{
+  "name": "SOLSTICE — All-Day Tasting Table",
+  "description": "A scroll-driven culinary showcase built around a rotating pale-oak lazy-susan table featuring six seasonal dishes from first light to late supper.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

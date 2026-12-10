@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Bodoni Moda', Georgia, serif;
+    --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #14100d;
+    color: #161813;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior: none;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-sans-body {
+  font-family: var(--font-sans);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Strict Chapter Isolation & Stage Sizing */
+.chapter {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.chapter-stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  contain: layout paint;
+}
+
+/* 3D Lazy-Susan Table Perspective */
+.table-stage-perspective {
+  perspective: 1400px;
+  perspective-origin: 50% 42%;
+}
+
+.table-tilted-plane {
+  transform-style: preserve-3d;
+  transform: rotateX(62deg);
+}
+
+/* Film grain animation (compositor-only transform) */
+@keyframes grainShift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-2%, -3%, 0); }
+  40% { transform: translate3d(3%, 2%, 0); }
+  60% { transform: translate3d(-1%, 3%, 0); }
+  80% { transform: translate3d(2%, -2%, 0); }
+}
+
+.film-grain-layer {
+  animation: grainShift 0.7s steps(2) infinite;
+}
+
+/* Gentle upward steam drift */
+@keyframes steamRise {
+  0% {
+    transform: translate3d(0, 18px, 0) scale(0.92);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.42;
+  }
+  70% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: translate3d(6px, -68px, 0) scale(1.16);
+    opacity: 0;
+  }
+}
+
+.steam-wisp {
+  animation: steamRise 4.6s ease-in-out infinite;
+}
+
+.steam-wisp-delayed {
+  animation: steamRise 5.4s ease-in-out 1.8s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-grain-layer,
+  .steam-wisp,
+  .steam-wisp-delayed {
+    animation: none !important;
+  }
+
+  .chapter-stage {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+}
